@@ -1,0 +1,84 @@
+# Curated company watchlist. Each entry needs at minimum a ticker and sector;
+# name/industry are informational and get overwritten with live data on first ingest.
+companies:
+  # Technology
+  - ticker: AAPL
+    sector: Technology
+    industry: Consumer Electronics
+  - ticker: MSFT
+    sector: Technology
+    industry: Software Infrastructure
+  - ticker: NVDA
+    sector: Technology
+    industry: Semiconductors
+  - ticker: GOOGL
+    sector: Technology
+    industry: Internet Content & Information
+  - ticker: CRM
+    sector: Technology
+    industry: Software Application
+
+  # Healthcare
+  - ticker: JNJ
+    sector: Healthcare
+    industry: Drug Manufacturers
+  - ticker: UNH
+    sector: Healthcare
+    industry: Healthcare Plans
+  - ticker: PFE
+    sector: Healthcare
+    industry: Drug Manufacturers
+  - ticker: ABBV
+    sector: Healthcare
+    industry: Drug Manufacturers
+  - ticker: TMO
+    sector: Healthcare
+    industry: Diagnostics & Research
+
+  # Financials
+  - ticker: JPM
+    sector: Financials
+    industry: Banks
+  - ticker: BAC
+    sector: Financials
+    industry: Banks
+  - ticker: GS
+    sector: Financials
+    industry: Capital Markets
+  - ticker: V
+    sector: Financials
+    industry: Credit Services
+  - ticker: BRK-B
+    sector: Financials
+    industry: Insurance Diversified
+
+  # Energy
+  - ticker: XOM
+    sector: Energy
+    industry: Oil & Gas Integrated
+  - ticker: CVX
+    sector: Energy
+    industry: Oil & Gas Integrated
+  - ticker: COP
+    sector: Energy
+    industry: Oil & Gas E&P
+  - ticker: SLB
+    sector: Energy
+    industry: Oil & Gas Equipment & Services
+
+  # Consumer
+  - ticker: AMZN
+    sector: Consumer
+    industry: Internet Retail
+  - ticker: WMT
+    sector: Consumer
+    industry: Discount Stores
+  - ticker: PG
+    sector: Consumer
+    industry: Household & Personal Products
+  - ticker: KO
+    sector: Consumer
+    industry: Beverages
+  - ticker: MCD
+    sector: Consumer
+    industry: Restaurants

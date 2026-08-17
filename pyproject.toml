@@ -1,0 +1,36 @@
+[project]
+name = "investment-research-platform"
+version = "0.1.0"
+description = "End-to-end investment research platform: fundamentals, news, LLM analysis, and a proprietary company scoring dashboard."
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=0.40.0",
+    "yfinance>=0.2.40",
+    "streamlit>=1.38.0",
+    "pandas>=2.2.0",
+    "pydantic>=2.8.0",
+    "python-dotenv>=1.0.1",
+    "pyyaml>=6.0.1",
+    "plotly>=5.24.0",
+    "requests>=2.32.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "ruff>=0.6.0",
+]
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["db*", "config*", "ingestion*", "analysis*", "scoring*", "dashboard*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

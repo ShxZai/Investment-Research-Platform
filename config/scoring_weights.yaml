@@ -1,0 +1,37 @@
+# Tunable weighting scheme for the proprietary company score. Nothing in
+# scoring/score_engine.py is hardcoded — change these values to re-tune scoring
+# without touching code, then re-run scripts/run_scoring.py.
+
+quant_weights:
+  valuation: 0.25       # pe_ratio, pb_ratio, ev_ebitda
+  growth: 0.25           # revenue_growth_yoy, eps_growth_yoy
+  profitability: 0.30    # gross/operating/net margin, roe, roa, free_cash_flow_margin
+  leverage: 0.20          # debt_to_equity, cash_to_debt
+
+blend:
+  quant_weight: 0.65
+  sentiment_weight: 0.35
+
+risk_penalty:
+  high: 8
+  medium: 4
+  low: 1
+  max_penalty: 25
+
+# Per-metric excellent/good/poor thresholds. For "lower is better" metrics
+# (pe_ratio, pb_ratio, ev_ebitda, debt_to_equity) excellent < good < poor.
+# For "higher is better" metrics, excellent > good > poor.
+metric_bands:
+  pe_ratio:               { excellent: 15,   good: 25,   poor: 40 }
+  pb_ratio:               { excellent: 2,    good: 4,    poor: 8 }
+  ev_ebitda:              { excellent: 10,   good: 18,   poor: 30 }
+  revenue_growth_yoy:     { excellent: 0.20, good: 0.08, poor: 0.0 }
+  eps_growth_yoy:         { excellent: 0.15, good: 0.05, poor: -0.05 }
+  gross_margin:           { excellent: 0.50, good: 0.30, poor: 0.10 }
+  operating_margin:       { excellent: 0.25, good: 0.12, poor: 0.02 }
+  net_margin:             { excellent: 0.20, good: 0.10, poor: 0.02 }
+  roe:                    { excellent: 0.20, good: 0.10, poor: 0.02 }
+  roa:                    { excellent: 0.10, good: 0.05, poor: 0.01 }
+  free_cash_flow_margin:  { excellent: 0.20, good: 0.10, poor: 0.0 }
+  debt_to_equity:         { excellent: 0.3,  good: 1.0,  poor: 2.5 }
+  cash_to_debt:           { excellent: 1.0,  good: 0.4,  poor: 0.1 }

@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(python --version)",
+      "Bash(python -m streamlit run dashboard/Home.py --server.headless true)",
+      "Bash(disown)",
+      "Bash(echo \"launched, pid: $!\")"
+    ]
+  }
+}

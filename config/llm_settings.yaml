@@ -1,0 +1,19 @@
+# Model tiering: cheap/fast model for the scheduled batch job, more capable
+# model only for the live interactive dashboard Q&A page.
+model_batch: claude-haiku-4-5-20251001
+model_interactive: claude-sonnet-5
+
+# Input bounding — keeps token cost per call bounded regardless of how newsy
+# a company has been.
+max_news_items_per_company: 10
+max_summary_chars_per_article: 500
+
+# Output budget — generous headroom for the NewsAnalysisResult schema.
+max_output_tokens: 1024
+
+# Re-run analysis for a company even with no new articles after this many days,
+# to catch sentiment drift on stale coverage.
+staleness_days: 5
+
+# Soft guardrail checked before a scheduled batch run kicks off.
+monthly_cost_budget_usd: 15.0
